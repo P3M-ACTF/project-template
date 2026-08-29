@@ -1,0 +1,49 @@
+name: Feature request / Solicitud de función
+description: Propose an outcome or improvement / Propón un resultado o una mejora
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the user problem and desired outcome. A solution is easier to evaluate when the need is clear.
+
+        Empieza por el problema y el resultado deseado. Una solución es más fácil de valorar cuando la necesidad está clara.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting / Antes de enviar
+      options:
+        - label: I searched existing issues, discussions, and the roadmap. / He buscado en issues, discussions y el roadmap.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and audience / Problema y público
+      description: Who has the problem, in what context, and why does it matter? / ¿Quién tiene el problema, en qué contexto y por qué importa?
+      placeholder: Describe the current difficulty without assuming a solution.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome / Resultado deseado
+      description: What should become possible or easier? / ¿Qué debería ser posible o más sencillo?
+      placeholder: Describe an observable outcome or success signal.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach / Enfoque propuesto
+      description: Optional solution, workflow, or interface. / Solución, flujo o interfaz opcional.
+      placeholder: Explain the proposal and why it may fit the project.
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs / Alternativas y compromisos
+      description: What else was considered, and what would this change cost? / ¿Qué más se ha considerado y qué coste tendría el cambio?
+      placeholder: Alternatives, compatibility concerns, maintenance cost, or risks.
+    validations:
+      required: false

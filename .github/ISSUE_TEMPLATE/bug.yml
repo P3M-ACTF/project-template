@@ -1,0 +1,54 @@
+name: Bug report / Reporte de error
+description: Report reproducible incorrect behavior / Reporta un comportamiento incorrecto reproducible
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve the project. Do not include secrets, personal data, or vulnerability details.
+
+        Gracias por ayudar a mejorar el proyecto. No incluyas secretos, datos personales ni detalles de vulnerabilidades.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting / Antes de enviar
+      options:
+        - label: I searched existing issues and discussions. / He buscado en issues y discussions existentes.
+          required: true
+        - label: This is not a security vulnerability. / Esto no es una vulnerabilidad de seguridad.
+          required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary / Resumen
+      description: What went wrong, and what did you expect? / ¿Qué ha fallado y qué esperabas?
+      placeholder: Describe the problem in a few precise sentences. / Describe el problema en unas frases precisas.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction / Reproducción mínima
+      description: Provide the smallest ordered steps that reproduce the problem. / Indica los pasos ordenados mínimos para reproducirlo.
+      placeholder: |
+        1. Start with...
+        2. Run or select...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / Entorno
+      description: Include relevant versions, platform, configuration, and input type. / Incluye versiones, plataforma, configuración y tipo de entrada relevantes.
+      placeholder: Operating system, version, installation method, relevant configuration...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and context / Evidencias y contexto
+      description: Add sanitized logs, screenshots, frequency, impact, or anything else that helps. / Añade logs saneados, capturas, frecuencia, impacto u otro contexto útil.
+      placeholder: Remove tokens, private paths, personal data, and confidential content before pasting.
+    validations:
+      required: false

@@ -1,0 +1,39 @@
+name: Quality / Calidad
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate portable template
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Validate JSON
+        shell: bash
+        run: |
+          python -m json.tool .devcontainer/devcontainer.json > /dev/null
+          python -m json.tool .markdownlint.json > /dev/null
+
+      - name: Validate YAML syntax
+        shell: bash
+        run: |
+          ruby -e 'require "yaml"; Dir.glob("**/*.{yml,yaml}", File::FNM_DOTMATCH).reject { |f| f.start_with?(".git/") }.each { |f| YAML.safe_load_file(f, aliases: true) }'
+
+      - name: Validate documentation and portability
+        shell: bash
+        run: python scripts/validate_template.py --forbid-text "${{ github.repository_owner }}"

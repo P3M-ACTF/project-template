@@ -1,0 +1,49 @@
+name: Documentation improvement / Mejora de documentación
+description: Report missing, unclear, or inaccessible guidance / Reporta una guía ausente, confusa o poco accesible
+title: "[Docs]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us make the documentation accurate, understandable, and accessible in English and Spanish.
+
+        Ayúdanos a mantener la documentación precisa, comprensible y accesible en inglés y español.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting / Antes de enviar
+      options:
+        - label: I searched for existing reports about this page or topic. / He buscado reportes existentes sobre esta página o tema.
+          required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location / Ubicación
+      description: Name the file, heading, form, or workflow. / Indica el archivo, título, formulario o workflow.
+      placeholder: docs/SETUP.md — Protect the default branch
+    validations:
+      required: true
+  - type: textarea
+    id: reader_goal
+    attributes:
+      label: Reader goal / Objetivo de quien lee
+      description: What were you trying to understand or complete? / ¿Qué intentabas comprender o completar?
+      placeholder: Describe the task or question that brought you to the documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Documentation problem / Problema documental
+      description: What is missing, incorrect, ambiguous, or inaccessible? / ¿Qué falta, es incorrecto, ambiguo o poco accesible?
+      placeholder: Quote only the short fragment needed to identify the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement / Mejora sugerida
+      description: Optional wording, example, structure, or accessibility improvement. / Redacción, ejemplo, estructura o mejora de accesibilidad opcional.
+      placeholder: Describe what would help the next reader succeed.
+    validations:
+      required: false
