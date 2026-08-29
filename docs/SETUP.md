@@ -147,6 +147,19 @@ default branch. At minimum:
 Decide separately whether pull requests and reviews should be required. A solo
 prototype and a shared production project need different review policies.
 
+The versioned `.github/ruleset-main.json` blueprint blocks deletion and force
+pushes without naming a branch or owner. Create it once with GitHub CLI:
+
+```sh
+REPOSITORY="$(gh repo view --json nameWithOwner --jq .nameWithOwner)"
+gh api --method POST "repos/$REPOSITORY/rulesets" \
+  --input .github/ruleset-main.json
+```
+
+Add the required **Quality** check through the GitHub interface after its first
+successful run. Review an existing ruleset before running the creation command
+again, because the endpoint creates a new ruleset.
+
 ### 7. Add the social preview
 
 Open **Settings → General → Social preview**, choose **Edit**, and upload
@@ -278,6 +291,12 @@ predeterminada. Como mínimo:
 Decide por separado si deben exigirse pull requests y revisiones. Un prototipo
 individual y un proyecto de producción compartido necesitan políticas
 distintas.
+
+El archivo portable `.github/ruleset-main.json` impide borrados y force-pushes
+sin nombrar una rama o propietario. El comando equivalente de la sección inglesa
+lo crea una vez mediante GitHub CLI. Añade la comprobación obligatoria
+**Quality** desde la interfaz después de su primera ejecución correcta y revisa
+las reglas existentes antes de repetir el comando.
 
 ### 7. Añadir el social preview
 

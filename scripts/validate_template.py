@@ -45,6 +45,7 @@ REQUIRED_FILES = {
     ".github/ISSUE_TEMPLATE/feature.yml",
     ".github/ISSUE_TEMPLATE/documentation.yml",
     ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/ruleset-main.json",
     ".github/workflows/quality.yml",
     ".devcontainer/devcontainer.json",
 }
